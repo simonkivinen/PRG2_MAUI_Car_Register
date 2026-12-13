@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:PRG_MAUI_Car_Register.ViewModel"
+             xmlns:model="clr-namespace:PRG_MAUI_Car_Register.Model"
+             x:Class="PRG_MAUI_Car_Register.View.VehicleListPage"
+             x:DataType="vm:VehicleListPageViewModel"
+             Title="Fordon">
+
+    <Grid RowDefinitions="Auto,Auto,*" Padding="20" RowSpacing="10">
+        <Label Grid.Row="0" Text="Kategori:" FontAttributes="Bold" />
+
+        <HorizontalStackLayout Grid.Row="1" Spacing="10" HorizontalOptions="Center"
+                               RadioButtonGroup.GroupName="category"
+                               RadioButtonGroup.SelectedValue="{Binding SelectedCategory}">
+            <RadioButton Content="Alla" Value="Alla" />
+            <RadioButton Content="Bilar" Value="Bil" />
+            <RadioButton Content="MC" Value="MC" />
+            <RadioButton Content="Lastbil" Value="Lastbil" />
+        </HorizontalStackLayout>
+
+        <CollectionView Grid.Row="2" ItemsSource="{Binding FilteredVehicles}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="model:Vehicle">
+                    <Label Text="{Binding DisplayText}" Padding="8,4"/>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
+</ContentPage>

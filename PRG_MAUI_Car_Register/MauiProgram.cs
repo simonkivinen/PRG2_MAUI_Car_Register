@@ -1,7 +1,17 @@
-﻿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging;
 using Microsoft.Maui.LifecycleEvents;
+using PRG_MAUI_Car_Register.Services;
+using PRG_MAUI_Car_Register.View;
+using PRG_MAUI_Car_Register.ViewModel;
+
+#if MAUI_DEVFLOW
+using Microsoft.Maui.DevFlow.Agent;
+#endif
+
+#if ANDROID
 using Android.OS;
 using Android.Views; // Behövs för SetStatusBarColor
+#endif
 
 #if WINDOWS
 using Microsoft.UI;
@@ -24,6 +34,19 @@ namespace PRG_MAUI_Car_Register
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
+
+            // En gemensam fordonslista för hela appen
+            builder.Services.AddSingleton<VehicleService>();
+            builder.Services.AddSingleton<MainPageViewModel>();
+            builder.Services.AddSingleton<VehicleListPageViewModel>();
+            builder.Services.AddSingleton<SearchPageViewModel>();
+            builder.Services.AddSingleton<MainPage>();
+            builder.Services.AddSingleton<VehicleListPage>();
+            builder.Services.AddSingleton<SearchPage>();
+
+#if MAUI_DEVFLOW
+            builder.AddMauiDevFlowAgent();
+#endif
 
 #if DEBUG
             builder.Logging.AddDebug();
