@@ -1,27 +1,25 @@
-using System.Collections.ObjectModel;
 using System.Windows.Input;
 using PRG_MAUI_Car_Register.Model;
+using PRG_MAUI_Car_Register.Services;
 
 namespace PRG_MAUI_Car_Register.ViewModel
 {
+    // ViewModel för registreringssidan
     public class MainPageViewModel : BindableObject
     {
-        private ObservableCollection<Vehicle> VehiclesList = new ObservableCollection<Vehicle>();
-        public ObservableCollection<Vehicle> vehiclesList
-        {
-            get => vehiclesList;
-            set => vehiclesList = value;
-        }
+        private readonly VehicleService vehicleService;
+
         private string registrationNumber = string.Empty;
         public string RegistrationNumber
         {
             get => registrationNumber;
             set
             {
-            registrationNumber = value; 
-            OnPropertyChanged();
+                registrationNumber = value;
+                OnPropertyChanged();
             }
         }
+
         private string manufacturer = string.Empty;
         public string Manufacturer
         {
@@ -32,6 +30,7 @@ namespace PRG_MAUI_Car_Register.ViewModel
                 OnPropertyChanged();
             }
         }
+
         private string model = string.Empty;
         public string Model
         {
@@ -42,8 +41,9 @@ namespace PRG_MAUI_Car_Register.ViewModel
                 OnPropertyChanged();
             }
         }
-        private int year;
-        public int Year
+
+        private string year = string.Empty;
+        public string Year
         {
             get => year;
             set
@@ -52,6 +52,7 @@ namespace PRG_MAUI_Car_Register.ViewModel
                 OnPropertyChanged();
             }
         }
+
         private int selectedTypeIndex = 0;
         public int SelectedTypeIndex
         {
@@ -62,11 +63,15 @@ namespace PRG_MAUI_Car_Register.ViewModel
                 OnPropertyChanged();
             }
         }
+
         public ICommand RegisterCommand { get; }
-        public MainPageViewModel()
+
+        public MainPageViewModel(VehicleService vehicleService)
         {
+            this.vehicleService = vehicleService;
             RegisterCommand = new Command(RegisterVehicle);
         }
+
         private void RegisterVehicle()
         {
             try
@@ -76,28 +81,32 @@ namespace PRG_MAUI_Car_Register.ViewModel
                     0 => new Car(),
                     1 => new Motorcycle(),
                     2 => new Truck(),
-                    _ => throw new InvalidOperationException("Ogiltig fordonstyp")
+                    _ => throw new ArgumentException("Välj en fordonstyp.")
                 };
 
                 vehicle.RegistrationNumber = RegistrationNumber;
                 vehicle.Manufacturer = Manufacturer;
                 vehicle.Model = Model;
-                _=!int.TryParse(Year.ToString(), out int persedYear)
-                    ? throw new ArgumentException("Årsmodell måste vara ett heltal")
-                    : vehicle.Year = persedYear;
-                VehiclesList.Add(vehicle);
 
-                RegistrationNumber = string.Empty;
-                Manufacturer = string.Empty;
-                Model = string.Empty;
-                Year = 0;
+                if (!int.TryParse(Year, out int parsedYear))
+                    throw new ArgumentException("Årsmodell måste vara ett heltal.");
+                vehicle.Year = parsedYear;
+
+                vehicleService.Add(vehicle);
+                ClearFields();
             }
-            catch (Exception ex)
+            catch (ArgumentException ex)
             {
                 Shell.Current.DisplayAlert("Fel", ex.Message, "OK");
             }
-            
-            
+        }
+
+        private void ClearFields()
+        {
+            RegistrationNumber = string.Empty;
+            Manufacturer = string.Empty;
+            Model = string.Empty;
+            Year = string.Empty;
         }
     }
 }

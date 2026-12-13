@@ -8,9 +8,19 @@
     Shell.FlyoutBehavior="Disabled"
     Title="PRG_MAUI_Car_Register">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate views:MainPage}"
-        Route="MainPage" />
+    <TabBar>
+        <ShellContent
+            Title="Registrera"
+            ContentTemplate="{DataTemplate views:MainPage}"
+            Route="MainPage" />
+        <ShellContent
+            Title="Fordon"
+            ContentTemplate="{DataTemplate views:VehicleListPage}"
+            Route="VehicleListPage" />
+        <ShellContent
+            Title="Sök"
+            ContentTemplate="{DataTemplate views:SearchPage}"
+            Route="SearchPage" />
+    </TabBar>
 
 </Shell>

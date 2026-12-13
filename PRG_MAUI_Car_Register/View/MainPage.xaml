@@ -1,55 +1,34 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:model="clr-namespace:PRG_MAUI_Car_Register.Model"
-             x:Class="PRG_MAUI_Car_Register.View.MainPage">
+             xmlns:vm="clr-namespace:PRG_MAUI_Car_Register.ViewModel"
+             x:Class="PRG_MAUI_Car_Register.View.MainPage"
+             x:DataType="vm:MainPageViewModel"
+             Title="Registrera">
 
-    <Grid RowDefinitions="*,Auto" Padding="20" RowSpacing="10">
-        <ScrollView Grid.Row="0">
-            <VerticalStackLayout Spacing="10">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
             <Image Source="car.jpg" Aspect="AspectFit" HeightRequest="150" Margin="0,0,0,20"/>
-            
+
             <HorizontalStackLayout Spacing="20" HorizontalOptions="Start">
-                <Entry x:Name="entryRegistrationNumber" Placeholder="Registreringsnummer" />
+                <Entry Text="{Binding RegistrationNumber}" Placeholder="Registreringsnummer" WidthRequest="180"/>
                 <Label Text="Välj typ:" VerticalOptions="Center"/>
-                <Picker x:Name="pickerType" TextColor="DarkRed">
-                <Picker.ItemsSource>
-                    <x:Array Type="{x:Type x:String}">
-                        <x:String>Bil</x:String>
-                        <x:String>MC</x:String>
-                        <x:String>Lastbil</x:String>
-                    </x:Array>
-                </Picker.ItemsSource>
-            </Picker>
-            </HorizontalStackLayout>
-            <Entry x:Name="entryManufacturer" Placeholder="Tillverkare" />
-            <Entry x:Name="entryModel" Placeholder="Modell" />
-            <Entry x:Name="entryYear" Placeholder="Årsmodell" Keyboard="Numeric" />
-            <Button Command="{Binding RegisterCommand}" Text="Registrera" Clicked="OnRegisterClicked" Margin="0,0,0,20" BackgroundColor="DarkRed"/>
-
-            <Label Text="Kategori:" FontAttributes="Bold" />
-            <HorizontalStackLayout HorizontalOptions="Center" Margin="0,0,0,20" Spacing="10" >
-                <RadioButton x:Name="radioAll" Content="Alla" IsChecked="True" CheckedChanged="OnRadioCheckedChanged" />
-                <RadioButton x:Name="radioCar" Content="Bilar" CheckedChanged="OnRadioCheckedChanged" />
-                <RadioButton x:Name="radioMC" Content="MC" CheckedChanged="OnRadioCheckedChanged" />
-                <RadioButton x:Name="radioTruck" Content="Lastbil" CheckedChanged="OnRadioCheckedChanged" />
+                <Picker SelectedIndex="{Binding SelectedTypeIndex}" TextColor="DarkRed">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>Bil</x:String>
+                            <x:String>MC</x:String>
+                            <x:String>Lastbil</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
             </HorizontalStackLayout>
 
-            <HorizontalStackLayout HorizontalOptions="Fill" Spacing="20">
-                <Entry x:Name="entrySearchRegistrationNumber" HorizontalOptions="Fill" Placeholder="Sök på registreringsnummer"/>
-                <Button x:Name="buttonSearch" Text="Sök" HorizontalOptions="End" BackgroundColor="DarkRed" TextColor="White" Clicked="OnSearchClicked"/>
-            </HorizontalStackLayout>
-            <Label x:Name="labelSearchResult" Text="Sökresultat visas här..." TextColor="DarkRed" Margin="0,20,0,0"/>
-            </VerticalStackLayout>
-        </ScrollView>
-
-        <CollectionView Grid.Row="1" x:Name="vehicleCollectionView" HeightRequest="180" Margin="0,0,0,10">
-            <CollectionView.ItemTemplate>
-                <DataTemplate x:DataType="{x:Type model:Vehicle}">
-                    <Label Text="{Binding DisplayText}" Padding="8,4"/>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
-    </Grid>
+            <Entry Text="{Binding Manufacturer}" Placeholder="Tillverkare" />
+            <Entry Text="{Binding Model}" Placeholder="Modell" />
+            <Entry Text="{Binding Year}" Placeholder="Årsmodell" Keyboard="Numeric" />
+            <Button Text="Registrera" Command="{Binding RegisterCommand}" BackgroundColor="DarkRed" TextColor="White" />
+        </VerticalStackLayout>
+    </ScrollView>
 
 </ContentPage>
